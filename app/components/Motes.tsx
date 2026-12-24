@@ -10,6 +10,8 @@ export default function Motes() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    // React is running, so the "turn motion off if the page never starts" timer from the layout is not needed.
+    clearTimeout(window.__failsafe);
     const c = ref.current;
     const ctx = c?.getContext("2d");
     if (!c || !ctx || !isMoving()) return;

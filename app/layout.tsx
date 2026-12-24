@@ -54,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${newsreader.variable} ${calSans.variable}`}
+      // Smooth scroll stays for in-page links, but a new page opens at the top straight away
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body>
