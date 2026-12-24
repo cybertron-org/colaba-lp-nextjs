@@ -2,20 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { APP_URL, useScroll } from "./motion";
+import { useScroll } from "./motion";
 
+const SIGNUP_URL = "https://write.colaba.ai/signup";
+
+// Section ids on the home page
 const LINKS = [
-  { href: "#cleo", label: "Meet Cleo" },
-  { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { id: "cleo", label: "Meet Cleo" },
+  { id: "how", label: "How it works" },
+  { id: "pricing", label: "Pricing" },
+  { id: "faq", label: "FAQ" },
 ];
 
+/** The site header. On the home page its links scroll to sections; on other pages they lead back to them. */
 export default function Nav() {
   const bar = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(-1);
   const [open, setOpen] = useState(false);
+  const home = usePathname() === "/";
+  const to = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   useScroll(() => {
     // Progress bar under the nav
@@ -27,7 +34,7 @@ export default function Nav() {
     const line = window.innerHeight * 0.4;
     let active = -1;
     LINKS.forEach((link, i) => {
-      const section = document.querySelector(link.href);
+      const section = document.getElementById(link.id);
       if (section && section.getBoundingClientRect().top <= line) active = i;
     });
     setCurrent(active);
@@ -36,29 +43,35 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <a className="nav-logo" href="#top" aria-label="Colaba, back to top">
-          <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} priority />
-        </a>
+        {home ? (
+          <a className="nav-logo" href="#top" aria-label="Colaba, back to top">
+            <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} preload />
+          </a>
+        ) : (
+          <Link className="nav-logo" href="/" aria-label="Colaba home">
+            <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} preload />
+          </Link>
+        )}
 
         <nav id="nav-links" className={open ? "nav-links open" : "nav-links"} aria-label="Sections">
           {LINKS.map((link, i) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.id}
+              href={to(link.id)}
               aria-current={i === current ? "true" : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}
             </a>
           ))}
-          <a className="login-m" href={APP_URL}>
-            Log in
+          <a className="login-m" href={SIGNUP_URL}>
+            Sign Up
           </a>
         </nav>
 
         <div className="nav-cta">
-          <a className="login" href={APP_URL}>
-            Log in
+          <a className="login" href={SIGNUP_URL}>
+            Sign Up
           </a>
           <Link className="btn btn-primary" href="/contact">
             Contact Us

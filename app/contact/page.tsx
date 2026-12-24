@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import Motes from "../components/Motes";
-import PageNav from "../components/PageNav";
+import Nav from "../components/Nav";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ const WAYS = [
 export default function Contact() {
   return (
     <>
-      <PageNav />
+      <Nav />
 
       <main className="legal">
         <section className="legal-hero on-ink">

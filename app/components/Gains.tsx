@@ -119,11 +119,17 @@ export default function Gains() {
                     </a>
                   </div>
                 </div>
+                {/* A finished hardback: front cover, page block, back cover and a ribbon */}
                 <div className="shelf" aria-hidden="true">
-                  <div className="mini-book">
-                    <small>A memoir</small>
-                    <b>What the Oven Kept</b>
-                    <span>Your name here</span>
+                  <div className="b3">
+                    <i className="b3-back" />
+                    <i className="b3-pages" />
+                    <div className="b3-cover">
+                      <small>A memoir</small>
+                      <b>What the Oven Kept</b>
+                      {/* <span>by Cleo</span> */}
+                    </div>
+                    <i className="b3-ribbon" />
                   </div>
                 </div>
               </div>

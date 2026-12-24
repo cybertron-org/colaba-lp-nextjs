@@ -8,7 +8,7 @@ export default function PageNav() {
     <header className="nav">
       <div className="wrap nav-in">
         <Link className="nav-logo" href="/" aria-label="Colaba home">
-          <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} priority />
+          <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} preload />
         </Link>
         <div className="nav-cta legal-cta">
           <Link className="legal-back" href="/">
