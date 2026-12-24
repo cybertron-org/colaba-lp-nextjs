@@ -2,19 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import Footer from "./Footer";
 import Motes from "./Motes";
 import { APP_URL, cssVars, isMoving, makeTimers, onSeen, useTyper } from "./motion";
 import { Arrow, Words } from "./ui";
 
 const QUESTION = "What's the story you keep telling people at dinner?";
-
-const FOOT_LINKS = [
-  { href: "#cleo", label: "Meet Cleo" },
-  { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-  { href: APP_URL, label: "Log in" },
-];
 
 /** The last page: the closing headline, Cleo's first question and the footer. */
 export default function Closing() {
@@ -95,17 +88,7 @@ export default function Closing() {
             </a>
           </div>
         </div>
-        <div className="foot">
-          <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} />
-          <nav aria-label="Footer">
-            {FOOT_LINKS.map((link) => (
-              <a key={link.label} href={link.href}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <small>© 2026 Colaba.ai · AI ghostwriting for memoir and self-help authors</small>
-        </div>
+        <Footer inside />
       </div>
     </footer>
   );

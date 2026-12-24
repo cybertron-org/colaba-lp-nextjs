@@ -68,8 +68,9 @@ export default function Options() {
                       {route.name}
                     </span>
                   </th>
-                  <td>{route.takes}</td>
-                  <td>{route.result}</td>
+                  {/* data-label shows as a heading when the table turns into cards on phones */}
+                  <td data-label="What it takes from you">{route.takes}</td>
+                  <td data-label="What usually happens">{route.result}</td>
                 </tr>
               ))}
             </tbody>
