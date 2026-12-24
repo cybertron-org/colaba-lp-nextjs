@@ -64,9 +64,6 @@ export default function Faq() {
 
         <div className="faq-grid">
           <div className="faq-side">
-            <div className="eyebrow" data-rv>
-              Afterword · Questions
-            </div>
             <h2 className="h2" data-rv style={cssVars({ "--d": 1 })}>
               What authors ask before they start.
             </h2>

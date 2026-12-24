@@ -27,9 +27,6 @@ export default function Control() {
       <div className="wrap">
         <div className="split-2">
           <div className="prose">
-            <div className="eyebrow" data-rv>
-              Chapter five · You stay the author
-            </div>
             <h2 className="h2" data-rv style={cssVars({ "--d": 1 })}>
               Nothing changes in your book unless you say so.
             </h2>

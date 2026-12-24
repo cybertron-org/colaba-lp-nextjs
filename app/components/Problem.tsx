@@ -175,10 +175,9 @@ export default function Problem() {
 
         <div className="reasons">
           <div className="row cards-row row-cols-1 row-cols-lg-3" data-stagger>
-            {REASONS.map((reason, i) => (
+            {REASONS.map((reason) => (
               <div className="col" key={reason.title}>
                 <div className="reason" data-rv>
-                  <span className="num">{`0${i + 1}`}</span>
                   <Ico>{reason.icon}</Ico>
                   <h3>{reason.title}</h3>
                   <p>{reason.text}</p>

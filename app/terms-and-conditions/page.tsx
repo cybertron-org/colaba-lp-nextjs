@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "../components/Footer";
 import Motes from "../components/Motes";
+import PageNav from "../components/PageNav";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Colaba",
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     "The ground rules for writing with Colaba.ai. Clear, fair and written so you always know where you stand with your story.",
 };
 
-const APP_URL = "https://write.colaba.ai/";
 const EMAIL = "support@colaba.ai";
 
 const META = ["🗓️ Last updated: November 30, 2026", "⏱️ 6 min read", "✍️ You own your book"];
@@ -169,21 +168,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 export default function TermsAndConditions() {
   return (
     <>
-      <header className="nav">
-        <div className="wrap nav-in">
-          <Link className="nav-logo" href="/" aria-label="Colaba home">
-            <Image src="/assets/logo-white.svg" alt="Colaba" width={238} height={77} priority />
-          </Link>
-          <div className="nav-cta legal-cta">
-            <Link className="legal-back" href="/">
-              ← Back to home
-            </Link>
-            <a className="btn btn-primary" href={APP_URL}>
-              Start free
-            </a>
-          </div>
-        </div>
-      </header>
+      <PageNav />
 
       <main className="legal">
         <section className="legal-hero on-ink">

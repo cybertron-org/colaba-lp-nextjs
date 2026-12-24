@@ -64,9 +64,6 @@ export default function Who() {
   return (
     <section className="sec" id="who">
       <div className="wrap">
-        <div className="eyebrow" data-rv>
-          {"Chapter seven · Who it's for"}
-        </div>
         <h2 className="h2" style={{ maxWidth: "18ch" }} data-rv>
           Built for people with a story, with or without a writing degree.
         </h2>

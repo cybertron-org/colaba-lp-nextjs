@@ -53,13 +53,13 @@ const PLANS = [
   },
 ];
 
-/** Chapter eight: pricing. Plans sit on a Bootstrap row. */
+/** Chapter four: pricing. Plans sit on a Bootstrap row. */
 export default function Pricing() {
   return (
     <section className="sec pricing" id="pricing">
       <div className="wrap">
         <div className="eyebrow" data-rv>
-          Chapter eight · Pricing
+          Chapter four · Pricing
         </div>
         <h2 className="h2" data-rv>
           Start free. Upgrade when the book gets real.

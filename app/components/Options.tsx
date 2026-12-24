@@ -27,9 +27,6 @@ export default function Options() {
   return (
     <section className="sec" id="options">
       <div className="wrap">
-        <div className="eyebrow" data-rv>
-          Chapter four · Your options
-        </div>
         <h2 className="h2" style={{ maxWidth: "20ch" }} data-rv>
           Four ways to write a book. One is built for busy people with a real story.
         </h2>

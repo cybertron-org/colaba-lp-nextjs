@@ -9,6 +9,7 @@ const LINKS = [
   // { href: "/#faq", label: "FAQ" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-and-conditions", label: "Terms & Conditions" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 /**

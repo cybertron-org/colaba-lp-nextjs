@@ -13,9 +13,6 @@ export default function Gains() {
   return (
     <section className="sec gains" id="gains">
       <div className="wrap">
-        <div className="eyebrow" data-rv>
-          Chapter six · What you walk away with
-        </div>
         <h2 className="h2" style={{ maxWidth: "18ch" }} data-rv>
           {"Here's what changes when you start."}
         </h2>
@@ -46,7 +43,7 @@ export default function Gains() {
               </div>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-4 d-none d-md-block">
               <div className="tile" data-rv>
                 <h3>Progress you can see</h3>
                 <p>Every conversation ends with a chapter draft in your hands.</p>
@@ -78,7 +75,7 @@ export default function Gains() {
               </div>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-4 d-none d-md-block">
               <div className="tile" data-rv>
                 <Ico>
                   <circle cx="12" cy="12" r="8.5" />
@@ -93,7 +90,7 @@ export default function Gains() {
               </div>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-4 d-none d-md-block">
               <div className="tile" data-rv>
                 <Ico>
                   <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
