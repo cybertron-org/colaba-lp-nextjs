@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isMoving } from "./motion";
 
 type Mote = { x: number; y: number; r: number; s: number; a: number; d: number };
 
@@ -14,25 +13,36 @@ export default function Motes() {
     clearTimeout(window.__failsafe);
     const c = ref.current;
     const ctx = c?.getContext("2d");
-    if (!c || !ctx || !isMoving()) return;
+    // The embers hide nothing, so they only respect the reader's reduced-motion setting, not the
+    // `anim` class (which the failsafe removes when a page is slow to start, e.g. a first dev compile).
+    if (!c || !ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let w = 0;
     let h = 0;
     let on = false;
     let raf = 0;
-    const size = () => {
-      w = c.width = c.offsetWidth;
-      h = c.height = c.offsetHeight;
-    };
-    size();
     const motes: Mote[] = Array.from({ length: 54 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
+      x: 0,
+      y: 0,
       r: 0.6 + Math.random() * 2.2,
       s: 0.1 + Math.random() * 0.32,
       a: 0.1 + Math.random() * 0.4,
       d: Math.random() * 6.28,
     }));
+    const size = () => {
+      const empty = !w || !h;
+      w = c.width = c.offsetWidth;
+      h = c.height = c.offsetHeight;
+      // First real size (the canvas can measure 0 while its page is still hidden): scatter the embers
+      if (empty)
+        for (const p of motes) {
+          p.x = Math.random() * w;
+          p.y = Math.random() * h;
+        }
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(c);
 
     const tick = () => {
       if (!on) return;
@@ -60,13 +70,12 @@ export default function Motes() {
       if (on && !was) tick();
     });
     io.observe(c);
-    window.addEventListener("resize", size);
 
     return () => {
       on = false;
       cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("resize", size);
+      ro.disconnect();
     };
   }, []);
 

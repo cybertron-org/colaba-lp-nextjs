@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { APP_URL, useScroll } from "./motion";
 
@@ -59,9 +60,9 @@ export default function Nav() {
           <a className="login" href={APP_URL}>
             Log in
           </a>
-          <a className="btn btn-primary" href={APP_URL}>
-            Start free
-          </a>
+          <Link className="btn btn-primary" href="/contact">
+            Contact Us
+          </Link>
         </div>
 
         <button
